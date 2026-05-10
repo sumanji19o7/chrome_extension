@@ -1,10 +1,9 @@
+
 const inputbtn = document.getElementById("inputbtn")
 const inputel = document.getElementById("textinput")
 const deletebtn = document.getElementById("deletebtn")
 const tabbtn = document.getElementById("tabbtn")
-const tabs=[
-    {url:"https://www.linked.in.com/in/per-harald-borgen/"}
-]
+
 myleads=[]
 let leadlist = document.getElementById("leadlist")
 const leadsFromLocalStorage =JSON.parse(localStorage.getItem("myleads"))
@@ -57,11 +56,20 @@ deletebtn.addEventListener("click",function(){
 
 })
 
+
 tabbtn.addEventListener("click",function(){
 
-    myleads.push(tabs)
-    localStorage.setItem("myleads" , JSON.stringify(myleads))
-    render(myleads)
+    chrome.tabs.query({active : true, currentWindow : true} , function(tabs){
+        myleads.push(tabs[0].url)
+        localStorage.setItem("myleads" , JSON.stringify(myleads))
+        render(myleads)
+
+    })
+
+
+
+
+    
     
 })
 
@@ -72,10 +80,3 @@ tabbtn.addEventListener("click",function(){
     //leadlist.innerHTML += liststring
    
 //}
-
-
-
-
-
-
-
